@@ -5,9 +5,13 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name="Candidat")
+@FeignClient(
+        name = "CANDIDAT",
+        fallbackFactory = CandidatClientFallbackFactory.class,
+        configuration = FeignConfiguration.class
+)
 public interface CandidatClient {
-    @GetMapping("/candidates/{id}")
-    Candidate findById(@PathVariable("id") Long id);
 
+    @GetMapping("/mic1/candidates/{id}")
+    Candidate findById(@PathVariable("id") Long id);
 }

@@ -1,0 +1,155 @@
+### 0 - Demo guidee candidature -> candidat
+GET http://localhost:8085/mic3/candidature/candidat/1
+
+### 1 - POST valide (attendu 201) - adapter les IDs
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 1,
+  "motivation": "Mes competences correspondent a cette offre."
+}
+
+### 2 - POST doublon, meme requete (attendu 409)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 1,
+  "motivation": "Test doublon"
+}
+
+### 3 - POST candidat inexistant (attendu 404)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 999999,
+  "jobId": 1,
+  "motivation": "Test candidat absent"
+}
+
+### 4 - POST job inexistant (attendu 404)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 999999,
+  "motivation": "Test job absent"
+}
+
+### 5 - POST date future (attendu 400)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 2,
+  "motivation": "Test date future",
+  "applicationDate": "2099-01-01"
+}
+
+### 6 - POST motivation vide (attendu 400)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 2,
+  "motivation": ""
+}
+
+### 7 - GET liste
+GET http://localhost:8085/mic3/candidature/applications
+
+### 8 - GET filtre candidat
+GET http://localhost:8085/mic3/candidature/applications?candidateId=1
+
+### 9 - GET filtre job
+GET http://localhost:8085/mic3/candidature/applications?jobId=1
+
+### 10 - GET detail enrichi (2 appels Feign)
+GET http://localhost:8085/mic3/candidature/applications/1
+
+### 11 - PUT motivation seule
+PUT http://localhost:8085/mic3/candidature/applications/1
+Content-Type: application/json
+
+{
+  "motivation": "Nouvelle motivation."
+}
+
+### 12 - PUT date seule
+PUT http://localhost:8085/mic3/candidature/applications/1
+Content-Type: application/json
+
+{
+  "applicationDate": "2026-11-30"
+}
+
+### 13 - DELETE (attendu 204)
+DELETE http://localhost:8085/mic3/candidature/applications/1
+
+### 14a - Fermer le job 3 (sur le microservice job)
+PATCH http://localhost:8082/api/jobs/3/availability?available=false
+
+### 14b - POST sur job ferme (attendu 409)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 3,
+  "motivation": "Test job ferme"
+}
+
+### 15 - Test 503 : arreter candidat, attendre son retrait d'Eureka (30-90 s), puis POST (attendu 503)
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 2,
+  "motivation": "Test 503"
+}
+### Vérifier les candidats existants
+GET http://localhost:8081/mic1/candidates
+Accept: application/json
+
+### Créer un candidat
+POST http://localhost:8081/mic1/candidates
+Content-Type: application/json
+
+{
+  "firstname": "Ahmed",
+  "lastname": "Ben Ali",
+  "email": "ahmed.benali@gmail.com"
+}
+
+### Vérifier les jobs
+GET http://localhost:8082/api/jobs
+Accept: application/json
+
+### Tester la récupération d'un job via Feign
+GET http://localhost:8085/mic3/candidature/job/1
+Accept: application/json
+
+### Créer une candidature
+POST http://localhost:8085/mic3/candidature/applications
+Content-Type: application/json
+
+{
+  "candidateId": 1,
+  "jobId": 1,
+  "motivation": "Je souhaite postuler à cette offre."
+}
+
+
+###
+GET http://localhost:8085/mic3/candidature/candidat/99999
+
+###
+GET http://localhost:8085/mic3/candidature/candidat/1
