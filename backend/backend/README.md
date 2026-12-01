@@ -117,6 +117,12 @@ Les tests et scénarios couvrent notamment :
 - Vérification des appels OpenFeign.
 - Vérification du démarrage du contexte Spring.
 
+
+Les captures d'écran des tests et du fonctionnement de l'architecture microservices sont disponibles dans le dossier suivant :
+
+backend/backend/documentation/images/
+
+ 
 ## Auteur
 
 **Zeineb J7**
